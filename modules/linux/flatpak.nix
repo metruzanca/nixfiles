@@ -18,6 +18,12 @@
         name = "nvidia-geforcenow";
         location = "https://international.download.nvidia.com/GFNLinux/flatpak/geforcenow.flatpakrepo";
       }
+      # Audiobooklet's own signed repo (not on Flathub). It ships a
+      # .flatpakrepo with its GPG key, so `flatpak update` follows releases.
+      {
+        name = "audiobooklet";
+        location = "https://gdr-aislop.github.io/audiobooklet/io.github.gdr_aislop.audiobooklet.flatpakrepo";
+      }
     ];
     packages = lib.mkDefault [
       "com.modrinth.ModrinthApp"
@@ -33,6 +39,9 @@
       "org.gimp.GIMP"
       "org.telegram.desktop"
       { appId = "com.nvidia.geforcenow"; origin = "nvidia-geforcenow"; }
+      # GTK4/libadwaita Audiobookshelf client (Rust, upstream self-hosted
+      # Flatpak). Rolling releases, not in nixpkgs or Flathub.
+      { appId = "io.github.gdr_aislop.audiobooklet"; origin = "audiobooklet"; }
     ];
 
     # OBS under Wayland: Twitch/YouTube "Connect Account" and the browser docks
