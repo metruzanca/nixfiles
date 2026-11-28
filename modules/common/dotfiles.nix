@@ -18,14 +18,11 @@ let
   # - config.fish / fish_variables: tools append to them
   # - mise/config.toml: per-machine `mise use -g`
   # - zed/settings.json: seeded below so Zed can save its own settings
-  # - opencode/package-lock.json, opencode/.gitignore: not deployed
   skip = [
     ".config/fish/config.fish"
     ".config/fish/fish_variables"
     ".config/mise/config.toml"
     ".config/zed/settings.json"
-    ".config/opencode/package-lock.json"
-    ".config/opencode/.gitignore"
   ];
 
   # Every file under a layer, as a path relative to $HOME.
