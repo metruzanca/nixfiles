@@ -188,7 +188,6 @@ in {
       # extension launches it) and nixfmt is the formatter it invokes.
       pkgs.nixd
       pkgs.nixfmt
-      pkgs.zellij
       pkgs.lazygit
       # Render markdown in the terminal (charmbracelet).
       pkgs.glow

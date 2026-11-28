@@ -62,28 +62,6 @@ let
     cp -r ${handy-icons}/usr/share/icons/hicolor $out/share/icons/
   '';
 
-  # herdr (https://github.com/herdrdev/herdr) — terminal workspace manager.
-  # The Linux build is a static-pie binary so it runs as-is on NixOS.
-  herdr = pkgs.stdenvNoCC.mkDerivation {
-    pname = "herdr";
-    version = "0.9.5";
-    src = pkgs.fetchurl {
-      url = "https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-linux-x86_64";
-      hash = "sha256-FNnovItKngEY13wyJm921GHwm0A0LrI3UpYL2J9Zkp0=";
-    };
-    dontUnpack = true;
-    installPhase = ''
-      install -Dm755 $src $out/bin/herdr
-    '';
-    meta = {
-      description = "Terminal workspace manager with panes, tabs and agent-aware workflows";
-      homepage = "https://github.com/herdrdev/herdr";
-      license = lib.licenses.unfree;
-      platforms = [ "x86_64-linux" ];
-      mainProgram = "herdr";
-    };
-  };
-
   # herdr-core (https://github.com/herdrdev/herdr-core) is the one that actually
   # runs the terminals behind the Herdr app; `hc` is its command. The Linux
   # build is a static binary, so it needs no patching. Packaged here instead of
@@ -296,7 +274,6 @@ in {
     pkgs.qbittorrent
 
     handy
-    herdr
     herdr-core
     herdr-app
     t3code

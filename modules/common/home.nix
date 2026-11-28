@@ -100,13 +100,6 @@ in {
       thirdPartySkills
   );
 
-  # ~/.config/herdr is fully managed by nix, mirroring
-  # home/.config/herdr.
-  xdg.configFile."herdr" = {
-    source = ../../home/.config/herdr;
-    recursive = true;
-  };
-
   # Remove legacy leftovers from the old opencode layout. Before
   # checkLinkTargets (i.e. before home-manager inspects/links files):
   # - Stale whole-directory symlinks (agent/, commands/) pointing into an

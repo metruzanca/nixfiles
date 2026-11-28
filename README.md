@@ -23,8 +23,8 @@ The configuration is split into modules by concern:
 - `modules/linux/` holds NixOS-only settings: the primary user, the
   GNOME/NVIDIA desktop, sound, gaming, networking, and Flatpak.
 - `dotfiles/` is a git submodule with the shared configuration (see below).
-- `home/` holds only the files that are nix-specific (herdr, monitor layout,
-  fish helpers, `~/AGENTS.md`) plus assets like the wallpaper.
+- `home/` holds only the files that are nix-specific (monitor layout, fish
+  helpers, `~/AGENTS.md`) plus assets like the wallpaper.
 
 The `Makefile` provides short commands for building and applying the
 configuration.
