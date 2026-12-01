@@ -3,8 +3,9 @@
 This directory contains a single-host [nix](https://nixos.org) flake that
 declaratively manages a desktop PC (`x86_64-linux`, hostname `nixos`, via
 [NixOS](https://nixos.org)). Each system is configured entirely from code:
-install or change software by editing the module files and rebuilding, never by
-hand.
+install or change system software by editing the module files and rebuilding,
+never by hand. GUI applications are the deliberate exception: they are Flatpaks
+installed with the `flatpak` CLI (see "Package sources").
 
 The user's tool configuration (shell, editor, terminal, git, opencode) is shared
 with a MacBook through the `dotfiles/` git submodule, which is
@@ -48,7 +49,8 @@ dotfiles repo applies there, and it is not checked out from this flake.
     home-manager user config via `gnome-home.nix` (dark theme, mouse accel off,
     idle-sleep off, monitor layout). Self-contained so a different DE can be
     swapped in as its own module pair.
-  - `flatpak.nix`: the Flathub fallback package source (see "Package sources").
+  - `flatpak.nix`: the Flatpak OS layer (daemon, Flathub remote, OBS override).
+    Flatpak apps themselves are installed by hand (see "Package sources").
   - `home.nix`: generic user config (xdg/mimeapps default browser, autostart
     entries, Brave web-app launchers).
   - `networking.nix`: NetworkManager, Tailscale daemon, SSH server.
@@ -106,13 +108,24 @@ Rules:
 - **Nix is the default preferred source** — try `pkgs.*` in
   `modules/common/packages.nix` (or `modules/linux/packages.nix` for
   Linux-only/desktop packages) first.
-- **Flathub is the declarative fallback on NixOS** (`modules/linux/flatpak.nix`,
-  wired into `hosts/nixos.nix` via the `nix-flatpak` input). Apps that do not
-  package well in nixpkgs or that track rolling releases go here. Declared app
-  IDs go in `services.flatpak.packages` and take effect on `make switch`. Apps
-  live in `/var/lib/flatpak`, not the nix store. nix-flatpak extends
-  `services.flatpak`, so undeclared apps installed via `flatpak install` stay
-  as-is.
+- **Flatpak is the app layer on NixOS** (`modules/linux/flatpak.nix`, wired into
+  `hosts/nixos.nix` via the `nix-flatpak` input). Nix declares only the daemon,
+  the Flathub remote, and system-wide overrides. Apps are chosen imperatively:
+  `flatpak install flathub <app-id>` (system installation) and
+  `flatpak uninstall <app-id>`. They live in `/var/lib/flatpak`, not the nix
+  store; versions float and GNOME Software updates them, so app changes never
+  need `make switch`.
+  - Third-party remotes are manual:
+    `flatpak remote-add --if-not-exists nvidia-geforcenow
+    https://international.download.nvidia.com/GFNLinux/flatpak/geforcenow.flatpakrepo`
+    and `flatpak remote-add --if-not-exists audiobooklet
+    https://gdr-aislop.github.io/audiobooklet/io.github.gdr_aislop.audiobooklet.flatpakrepo`.
+  - **Never add apps back to `services.flatpak.packages`.** nix-flatpak diffs
+    that list against `/nix/var/nix/gcroots/flatpak-state.json` on every
+    activation and uninstalls apps that disappear from it. Leave the list empty;
+    `uninstallUnmanaged` stays false so CLI-installed apps are never reaped.
+  - Cleanup is manual: `flatpak uninstall --unused` (nix-flatpak's
+    `uninstallUnused` is off).
 - **mise** — per-project dev tooling only, see below.
 
 ## Dev tooling (mise)
