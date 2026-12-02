@@ -44,6 +44,15 @@
       color-scheme = "prefer-dark";
     };
 
+    # GNOME Software is the updater for the Flatpaks installed by hand (see
+    # modules/linux/flatpak.nix): it checks the remotes in the background,
+    # installs updates, and notifies when done. Declared here so automatic
+    # updates are a stated preference rather than just the schema default.
+    "org/gnome/software" = {
+      download-updates = true;
+      download-updates-notify = true;
+    };
+
     # Mouse acceleration off (matches what was set in GNOME Settings).
     "org/gnome/desktop/peripherals/mouse" = {
       accel-profile = "flat";
