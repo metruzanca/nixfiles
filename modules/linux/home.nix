@@ -114,9 +114,6 @@
     "x-scheme-handler/about" = "brave-origin.desktop";
     "x-scheme-handler/unknown" = "brave-origin.desktop";
     "x-scheme-handler/proton-inbox" = "proton-mail.desktop";
-    # T3 Code sign-in for T3 Connect redirects through the t3code:// scheme
-    # handled by the official AppImage's desktop entry (linux/packages.nix).
-    "x-scheme-handler/t3code" = "t3code.desktop";
     # Foliate (linux/packages.nix) as the ebook reader: double-clicking a book in
     # Files/Nautilus (or opening one from GNOME Shell search) starts Foliate
     # instead of falling back to an archive viewer. These are the formats its
