@@ -254,6 +254,53 @@ let
     };
   };
 
+  # WFHelper (https://github.com/WFHelper/WFHelper) — unofficial Warframe
+  # companion: inventory, warframe.market prices, foundry/mastery tracking and
+  # relic/riven/arbitration overlays. Upstream ships only a Windows installer
+  # and a Linux AppImage, so wrapType2 repacks the image for NixOS. Its own
+  # .desktop entry already passes --no-sandbox (Electron's SUID sandbox cannot
+  # work from the read-only store); we install that entry with Exec pointing at
+  # the wrapped binary, plus the image's 974x974 icon for the launcher.
+  #
+  # Overlays prefer XWayland, which the app picks itself, so keep Warframe in
+  # Borderless mode. Reward/riven scans go through the screen-share portal on
+  # GNOME (xdg-desktop-portal-gnome, already pulled in by the GNOME module), so
+  # the first scan asks for permission once per session. Reading the running
+  # game's inventory and mission tracking need the game's memory, which means
+  # kernel.yama.ptrace_scope=0: this config deliberately does not set that
+  # system-wide. Use the JSON import, or allow ptrace yourself per the README.
+  wfhelper = let
+    version = "2.1.1";
+    wfhelper-src = pkgs.fetchurl {
+      url = "https://github.com/WFHelper/WFHelper/releases/download/v${version}/WFHelper-${version}.AppImage";
+      hash = "sha256-04lf525fLcWC9yI6Bw4PZn0MUZNUfKrypvVqfoCvRdM=";
+    };
+    wrapped = pkgs.appimageTools.wrapType2 {
+      pname = "wfhelper";
+      inherit version;
+      src = wfhelper-src;
+      meta = {
+        description = "Unofficial Warframe companion with inventory, market and overlay tools";
+        homepage = "https://wfhelper.com";
+        license = lib.licenses.mit;
+        platforms = [ "x86_64-linux" ];
+        mainProgram = "wfhelper";
+      };
+    };
+    contents = pkgs.appimageTools.extract {
+      pname = "wfhelper";
+      inherit version;
+      src = wfhelper-src;
+    };
+  in pkgs.runCommand "wfhelper-${version}" { } ''
+    mkdir -p $out/bin $out/share/applications $out/share/icons/hicolor/512x512/apps
+    cp -d ${wrapped}/bin/* $out/bin/
+    sed 's|^Exec=AppRun|Exec=wfhelper|' ${contents}/wfhelper.desktop \
+      > $out/share/applications/wfhelper.desktop
+    install -Dm644 ${contents}/wfhelper.png \
+      $out/share/icons/hicolor/512x512/apps/wfhelper.png
+  '';
+
 in {
   environment.systemPackages = [
     # Linux-only desktop apps. Cross-platform apps live in common/packages.nix.
@@ -278,6 +325,7 @@ in {
     herdr-app
     t3code
     visigrid
+    wfhelper
 
     # Email client to use with Gmail for Huddlesurety
     pkgs.geary
