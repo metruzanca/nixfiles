@@ -10,5 +10,6 @@
     ./sunshine.nix
     ./symphonyrecomp.nix
     ./users.nix
+    ./wfhelper.nix
   ];
 }
