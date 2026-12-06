@@ -37,6 +37,15 @@ let
     nativeBuildInputs = with pkgs; [
       autoPatchelfHook
       makeWrapper
+      # stdenv ships patchelf 0.15.2, which corrupts some of the bundled
+      # libraries: sharp's libvips-cpp.so has its _init function at vaddr 0x25c,
+      # immediately after the program header table, and 0.15.2 grows that table
+      # over it when adding a PT_LOAD for the new RPATH. The result dlopens fine
+      # but jumps into zeroed memory (SIGSEGV) as soon as sharp is loaded, which
+      # is what crashed WFHelper right after the riven OCR models loaded. 0.19
+      # places the new segments without clobbering .init; preFixup forces the
+      # hook to use it (it calls whatever `patchelf` is first in PATH).
+      patchelfUnstable
     ];
 
     # Electron's runtime dependencies; autoPatchelfHook points the AppImage's
@@ -98,8 +107,22 @@ let
       # --password-store=gnome-libsecret: keeps the warframe.market sign-in in
       # gnome-keyring instead of Electron's basic store (README: only needed if
       # sign-in keeps getting lost, harmless otherwise).
-      makeWrapper $out/share/wfhelper/wfhelper $out/bin/wfhelper \
+      # prlimit --core=0: a crashing Electron process dumps ~10 GB of mostly
+      # zeroed address space, and systemd-coredump compressing that block gave
+      # the whole desktop multi-minute stalls. The shipped binary has no
+      # symbols, so those cores were never diagnosable anyway; Crashpad still
+      # writes its own small minidumps.
+      makeWrapper ${pkgs.util-linux}/bin/prlimit $out/bin/wfhelper \
+        --add-flags "--core=0 --" \
+        --add-flags "$out/share/wfhelper/wfhelper" \
         --add-flags "--no-sandbox --password-store=gnome-libsecret"
+    '';
+
+    # auto-patchelf invokes whatever `patchelf` comes first in PATH, and stdenv
+    # puts 0.15.2 there. Force the version from nativeBuildInputs that does not
+    # corrupt libvips-cpp's .init (see the comment on patchelfUnstable above).
+    preFixup = ''
+      export PATH=${pkgs.patchelfUnstable}/bin:$PATH
     '';
 
     meta = {
