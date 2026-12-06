@@ -50,6 +50,14 @@ in {
 
   # Expose dev outputs (headers + .pc) to the build tools system-wide.
   environment.sessionVariables = {
+    # Cap rust builds: cargo defaults to one rustc process per core (12 here),
+    # and each can peak at 1-3 GB, which pushes this 32 GB box into swap and
+    # makes the desktop crawl. 4 jobs keeps the peak around 6-8 GB while still
+    # compiling at a reasonable speed. Raise it if the machine is idle, lower
+    # it to 2 if a build still thrashes. Set for the whole session (PAM), so
+    # IDEs/rust-analyzer/agents get it too, not just fish.
+    CARGO_BUILD_JOBS = "4";
+
     PKG_CONFIG_PATH = "${gpuilibs-dev}/lib/pkgconfig";
     LIBRARY_PATH = "${gpuilibs-dev}/lib";
     CPATH = "${gpuilibs-dev}/include";
