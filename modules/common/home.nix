@@ -63,6 +63,10 @@ in {
       "rasp" = {
         User = "metru";
       };
+      "terminal.shop" = {
+        IdentityFile = "~/.ssh/id_ed25519_terminal_shop";
+        IdentitiesOnly = true;
+      };
     };
   };
 
