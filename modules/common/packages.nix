@@ -191,8 +191,6 @@ in {
       pkgs.lazygit
       # Render markdown in the terminal (charmbracelet).
       pkgs.glow
-      # charmbracelet's AI coding agent (Go/TUI).
-      pkgs.crush
       # Anthropic's AI coding agent CLI.
       pkgs.claude-code
       # agent-browser (vercel-labs) — CLI + MCP browser automation built for
