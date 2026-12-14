@@ -13,7 +13,7 @@ let
       # eval time — important on a fresh NixOS before git is installed.
       src = pkgs.fetchFromGitHub {
         inherit owner repo rev;
-        sha256 = "sha256-8SI7bPWRU5eRkr0UvWIdhjqylOtTmoSNdOipnsPW5Tc=";
+        sha256 = "sha256-McPVh6lhnLB134tusfcO9EyYjKpiPznvAoBnTJVfz64=";
       };
     in { name = builtins.baseNameOf path; src = src; subPath = "/${path}"; };
 
@@ -22,7 +22,7 @@ let
   # Full GitHub tree URLs: https://github.com/<owner>/<repo>/tree/<rev>/<path>
   # The skill name is the last path segment. Update a skill by bumping the rev.
   thirdPartyUrls = [
-    "https://github.com/railwayapp/railway-skills/tree/5d1e97178f86c82795d6737928bd641e0552166a/plugins/railway/skills/use-railway"
+    "https://github.com/railwayapp/railway-skills/tree/38dc49f8f6dbc5c9fe808be05f6e619001ab6dfc/plugins/railway/skills/use-railway"
   ];
 
   # Fish functions that call nix-only helpers (opencode). The shared
