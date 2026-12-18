@@ -224,7 +224,6 @@ in {
       # Desktop apps (cross-platform; macOS-only apps live in darwin/packages.nix,
       # Linux-only apps in linux/packages.nix). The browser is split by host:
       # macOS uses pkgs.brave, Linux uses pkgs.brave-origin.
-      pkgs.spotify
       pkgs.zed-editor
       zed-cli
       # t3code (t3.codes) is deliberately not from nixpkgs: source builds drop
@@ -252,6 +251,6 @@ in {
     ligaComicMono
   ];
 
-  # Allow proprietary packages (Spotify, etc.).
+  # Allow proprietary packages (Discord, Proton, etc.).
   nixpkgs.config.allowUnfree = true;
 }
