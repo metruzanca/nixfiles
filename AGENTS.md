@@ -164,7 +164,12 @@ them):
   `modules/common/home.nix`): `git ls-remote
   https://github.com/railwayapp/railway-skills main | cut -f1`, paste the SHA
   into the `thirdPartyUrls` URL, then `make switch`. To add a new skill: add
-  another GitHub tree URL to `thirdPartyUrls` — nothing else to touch.
+  another GitHub tree URL to `thirdPartyUrls`, nothing else to touch.
+- **Never install or update skills with the skills.sh CLI** (`skills`,
+  `npx skills`, etc.): skills installed through it reportedly carry malware,
+  and skills here must stay pinned, auditable inputs. Add third-party skills
+  only as pinned GitHub tree URLs in `modules/common/home.nix`. The CLI is
+  not installed; do not install it.
 - **Update the dotfiles submodule**: `git submodule update --remote dotfiles`
   then commit the pointer (only needed on a new machine; edits made here are
   already in the submodule).
